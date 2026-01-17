@@ -1,19 +1,8 @@
 import * as React from 'react';
 import * as RechartsPrimitive from 'recharts';
 import { cn } from '@/lib/utils';
-import { ChartConfig, ChartContextProps, THEMES } from './types';
-
-export const ChartContext = React.createContext<ChartContextProps | null>(null);
-
-export function useChart() {
-    const context = React.useContext(ChartContext);
-
-    if (!context) {
-        throw new Error('useChart must be used within a <ChartContainer />');
-    }
-
-    return context;
-}
+import { ChartConfig, THEMES } from './types';
+import { ChartContext } from './chart-context';
 
 export const ChartContainer = React.forwardRef<
     HTMLDivElement,

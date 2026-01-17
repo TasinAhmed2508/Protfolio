@@ -10,13 +10,18 @@ import { AdminDashboard } from "./components/sections/admin";
 import { AuthProvider } from "./context/AuthContext";
 import { analytics } from "./lib/firebase";
 
+interface CustomWindow extends Window {
+  openAdmin?: () => void;
+  _logoClicks?: number;
+}
+
 function App() {
   const [showAdmin, setShowAdmin] = useState(false);
 
   useEffect(() => {
     // Hidden Trigger: Listen for a custom keyboard shortcut or special event
     // For now, we'll use a globally accessible way to open it for the user
-    (window as any).openAdmin = () => setShowAdmin(true);
+    (window as unknown as CustomWindow).openAdmin = () => setShowAdmin(true);
 
     // Initialize Analytics
     if (analytics) {
@@ -32,12 +37,12 @@ function App() {
         {showAdmin && <AdminDashboard onClose={() => setShowAdmin(false)} />}
         <Navbar onLogoClick={() => {
           // You can also trigger it by clicking the logo 3 times
-          let clicks = (window as any)._logoClicks || 0;
+          let clicks = (window as unknown as CustomWindow)._logoClicks || 0;
           clicks++;
-          (window as any)._logoClicks = clicks;
+          (window as unknown as CustomWindow)._logoClicks = clicks;
           if (clicks >= 3) {
             setShowAdmin(true);
-            (window as any)._logoClicks = 0;
+            (window as unknown as CustomWindow)._logoClicks = 0;
           }
         }} />
         <main>

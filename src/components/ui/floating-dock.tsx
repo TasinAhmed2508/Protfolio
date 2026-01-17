@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, MotionValue } from "framer-motion";
 import { useRef, useState } from "react";
 
 interface DockItem {
@@ -34,7 +34,7 @@ export function FloatingDock({ items, className }: FloatingDockProps) {
   );
 }
 
-function DockIcon({ mouseX, title, icon, href }: DockItem & { mouseX: any }) {
+function DockIcon({ mouseX, title, icon, href }: DockItem & { mouseX: MotionValue<number> }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [hovered, setHovered] = useState(false);
 
